@@ -1,0 +1,228 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Layers, Smartphone, ArrowUpRight, MessageSquare, ChevronRight, CheckCircle2, Sparkles, Circle } from 'lucide-react';
+import { cn } from "@/lib/utils";
+
+// --- FORMAS GEOMÉTRICAS DEL FONDO (Tercer código de ejemplo) ---
+function FormaElegante({ className, delay = 0, width = 400, height = 100, rotate = 0, gradient = "from-white/[0.08]" }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -150, rotate: rotate - 15 }}
+      animate={{ opacity: 1, y: 0, rotate: rotate }}
+      transition={{ duration: 2.4, delay, ease: [0.23, 0.86, 0.39, 0.96], opacity: { duration: 1.2 } }}
+      className={cn("absolute", className)}
+    >
+      <motion.div
+        animate={{ y: [0, 15, 0] }}
+        transition={{ duration: 12, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+        style={{ width, height }}
+        className="relative"
+      >
+        <div className={cn(
+          "absolute inset-0 rounded-full bg-gradient-to-r to-transparent combined-blur border-2 border-white/[0.15] shadow-[0_8px_32px_0_rgba(255,255,255,0.1)]",
+          gradient
+        )} />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// --- COMPONENTE INTERMEDIO: GALERÍA DE PANTALLAS 3D (Segundo código de ejemplo) ---
+interface TarjetaPantallaProps {
+  className?: string;
+  title: string;
+  description: string;
+  date: string;
+}
+
+function TarjetaPantalla({ className, title, description, date }: TarjetaPantallaProps) {
+  return (
+    <div className={cn(
+      "relative flex h-36 w-[22rem] -skew-y-[8deg] select-none flex-col justify-between rounded-xl border-2 bg-[#05070b]/80 backdrop-blur-sm px-4 py-3 transition-all duration-700 hover:border-cyan-500/40 hover:bg-[#090d16] [&>*]:flex [&>*]:items-center [&>*]:gap-2",
+      className
+    )}>
+      <div>
+        <span className="relative inline-block rounded-full bg-cyan-950 p-1">
+          <Sparkles className="size-4 text-cyan-400" />
+        </span>
+        <p className="text-lg font-medium text-white">{title}</p>
+      </div>
+      <p className="whitespace-nowrap text-sm text-neutral-300">{description}</p>
+      <p className="text-xs text-neutral-500 font-mono">{date}</p>
+    </div>
+  );
+}
+
+function GaleriaPantallas() {
+  const cartas = [
+    { title: "Tiendas Virtuales", description: "E-commerce optimizado y rápido", date: "Estructura Premium", className: "[grid-area:stack] hover:-translate-y-12 transition-all duration-700" },
+    { title: "Interfaces Fluidas", description: "Diseños limpios que retienen visitas", date: "Alta Estética", className: "[grid-area:stack] translate-x-12 translate-y-8 hover:-translate-y-2 transition-all duration-700" },
+    { title: "Código de Alta Gama", description: "Rendimiento perfecto en celulares", date: "Optimización Total", className: "[grid-area:stack] translate-x-24 translate-y-16 hover:translate-y-6 transition-all duration-700" }
+  ];
+
+  return (
+    <div className="grid [grid-template-areas:'stack'] place-items-center opacity-100 py-12 overflow-visible">
+      {cartas.map((card, idx) => (
+        <TarjetaPantalla key={idx} {...card} />
+      ))}
+    </div>
+  );
+}
+
+// --- COMPONENTE PRINCIPAL DE LA PÁGINA ---
+export default function App() {
+  const [activeNav, setActiveNav] = useState('inicio');
+  const WHATSAPP_URL = "https://wa.me/595984190223?text=Hola!%20Me%20gustaría%20iniciar%20un%20proyecto%20de%20alto%20nivel%20contigo.";
+
+  return (
+    <div className="bg-[#030303] min-h-screen text-white relative overflow-x-hidden">
+      
+      {/* CAPA DE CAPTURAS GEOMÉTRICAS (Fondo Animado Elegante) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.03] via-transparent to-cyan-500/[0.03] blur-3xl" />
+        <FormaElegante delay={0.3} width={500} height={120} rotate={12} gradient="from-indigo-500/[0.1]" className="left-[-5%] top-[15%]" />
+        <FormaElegante delay={0.5} width={400} height={100} rotate={-15} gradient="from-cyan-500/[0.1]" className="right-[-5%] top-[65%]" />
+      </div>
+
+      {/* MENÚ DE NAVEGACIÓN FLOTANTE */}
+      <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-xl">
+        <nav className="bg-[#020204]/70 backdrop-blur-xl border border-white/5 py-3 px-6 rounded-full flex items-center justify-between shadow-2xl">
+          <span className="text-sm font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white to-neutral-400">
+            V.H.
+          </span>
+          <div className="flex gap-1">
+            {['inicio', 'proyectos', 'explorar', 'quien-soy'].map((id) => (
+              <button
+                key={id}
+                onClick={() => {
+                  setActiveNav(id);
+                  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className={`text-[10px] uppercase tracking-wider px-3 py-2 rounded-full transition-all ${
+                  activeNav === id ? 'bg-white/10 text-white font-medium' : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                {id === 'quien-soy' ? 'Quién Soy' : id}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </header>
+
+      {/* SECCIÓN HERO (Combinada con el estilo del tercer código) */}
+      <section id="inicio" className="min-h-screen flex flex-col justify-center items-center px-4 pt-20 relative z-10">
+        <div className="text-center space-y-6 max-w-4xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] mb-4">
+            <Circle className="h-2 w-2 fill-cyan-500/80" />
+            <span className="text-xs text-white/60 tracking-wide uppercase">Diseño Web Exclusivo & Tiendas Online</span>
+          </div>
+          
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-none">
+            <span className="bg-clip-text text-transparent bg-gradient-to-b from-white to-white/70">Código Limpio.</span><br />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 via-white/90 to-cyan-300">Diseño de Primera.</span>
+          </h1>
+
+          <p className="text-neutral-400 text-base md:text-xl max-w-xl mx-auto font-light leading-relaxed">
+            Hago páginas web y tiendas online modernas que cargan rápido, se ven espectaculares en cualquier teléfono y potencian tus ventas.
+          </p>
+
+          <div className="pt-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="group bg-white text-black font-medium text-sm px-8 py-4 rounded-full flex items-center gap-2 hover:bg-neutral-200 transition-all shadow-xl">
+              Iniciar Proyecto <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SECCIÓN TRABAJOS (Tarjeta Original) */}
+      <section id="proyectos" className="px-4 py-20 max-w-6xl mx-auto relative z-10">
+        <div className="text-center space-y-3 mb-10">
+          <h2 className="text-xs uppercase tracking-widest text-cyan-400 font-semibold">Estructura Avanzada</h2>
+          <p className="text-3xl font-bold tracking-tight">Páginas Hechas a Medida</p>
+        </div>
+
+        <div className="w-full bg-[#05070b] rounded-2xl border border-white/5 overflow-hidden shadow-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="space-y-6">
+            <span className="text-xs font-mono text-cyan-400 px-2 py-1 bg-cyan-400/10 rounded">Tu Marca al Siguiente Nivel</span>
+            <h3 className="text-3xl font-bold tracking-tight leading-snug">Páginas de Venta Directa y Comercio Electrónico</h3>
+            <p className="text-neutral-400 text-sm font-light leading-relaxed">
+              Creo diseños limpios y atractivos enfocados en retener la atención de tus clientes, ordenando la información para que comprar sea un proceso fácil y rápido.
+            </p>
+          </div>
+          <div className="bg-[#020204] rounded-xl border border-white/5 p-6 h-48 flex flex-col justify-between relative overflow-hidden">
+            <div className="flex justify-between items-start">
+              <p className="text-[10px] uppercase text-neutral-500 tracking-wider">Optimización</p>
+              <span className="text-emerald-400 text-xs bg-emerald-500/10 px-2 py-0.5 rounded font-mono">Carga Inmediata</span>
+            </div>
+            <div className="w-full h-16 flex items-end gap-1.5">
+              {[40, 65, 45, 75, 90, 85, 95, 70, 100].map((h, i) => (
+                <div key={i} className="bg-gradient-to-t from-cyan-600 to-cyan-400 w-full rounded-t-sm" style={{ height: `${h}%` }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECCIÓN CARACTERÍSTICAS */}
+      <section className="py-12 px-4 max-w-6xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-[#05070b]/60 border border-white/5 p-6 rounded-2xl space-y-3">
+            <Layers className="text-cyan-400" size={24} />
+            <h4 className="text-lg font-bold">Páginas de Venta</h4>
+            <p className="text-neutral-400 text-xs font-light">Estructuras claras con botones estratégicos para convertir visitas en clientes potenciales.</p>
+          </div>
+          <div className="bg-[#05070b]/60 border border-white/5 p-6 rounded-2xl space-y-3">
+            <Smartphone className="text-cyan-400" size={24} />
+            <h4 className="text-lg font-bold">Perfecto en Celulares</h4>
+            <p className="text-neutral-400 text-xs font-light">Se adaptan y fluyen de manera impecable en pantallas táctiles de cualquier tamaño.</p>
+          </div>
+          <div className="bg-[#05070b]/60 border border-white/5 p-6 rounded-2xl space-y-3">
+            <CheckCircle2 className="text-cyan-400" size={24} />
+            <h4 className="text-lg font-bold">Garantía Estructural</h4>
+            <p className="text-neutral-400 text-xs font-light">Código limpio, libre de añadidos lentos, asegurando un rendimiento estable a largo plazo.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* [SECCIÓN PENÚLTIMA]: APARTADO DE PANTALLAS 3D EN PERSPECTIVA (Segundo código de ejemplo) */}
+      <section id="explorar" className="py-20 px-4 max-w-5xl mx-auto text-center relative z-10 overflow-visible">
+        <div className="space-y-2 mb-12">
+          <span className="text-xs font-mono text-indigo-400 px-3 py-1 bg-indigo-400/10 rounded-full uppercase tracking-widest">
+            Giro e Interacción Fluida
+          </span>
+          <h3 className="text-3xl md:text-5xl font-bold tracking-tight">Perspectiva Tridimensional</h3>
+          <p className="text-neutral-400 text-xs md:text-sm max-w-md mx-auto font-light">
+            Pasa el cursor o el dedo sobre las pantallas para ver cómo interactúan siguiendo los movimientos laterales con total ligereza.
+          </p>
+        </div>
+        <GaleriaPantallas />
+      </section>
+
+      {/* SECCIÓN ¿QUIÉN SOY? */}
+      <section id="quien-soy" className="bg-[#010102] border-t border-white/5 py-20 px-4 relative z-10">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="md:col-span-2 space-y-4 text-neutral-300 text-sm font-light text-justify">
+            <h3 className="text-3xl font-bold text-white tracking-tight mb-2">¿Quién soy?</h3>
+            <p>No creo en soluciones genéricas ni en plantillas sobrecargadas que ralentizan la experiencia del usuario. En la web, una interfaz pulida y de carga inmediata destaca al instante.</p>
+            <p>Me enfoco en desarrollar entornos limpios y de alta fidelidad visual, asegurándome de que cada transición trabaje de forma transparente y eficiente para vos.</p>
+          </div>
+          <div className="bg-[#05070b] border border-white/5 p-6 rounded-xl flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="text-xs font-mono text-cyan-400">// PERFIL PROFESIONAL</div>
+              <p className="text-xs text-neutral-400 font-light">Diseño y desarrollo web enfocado en la estética impecable y un rendimiento optimizado al máximo.</p>
+            </div>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 bg-white/5 text-white text-xs py-3 px-4 rounded-lg border border-white/10 hover:bg-white/10 transition-all">
+              <MessageSquare size={14} /> Contactar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-[#010102] border-t border-white/5 py-8 text-center text-xs text-neutral-600 font-mono relative z-10">
+        © {new Date().getFullYear()} Victor Hugo. Todos los derechos reservados.
+      </footer>
+
+    </div>
+  );
+}
